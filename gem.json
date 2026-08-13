@@ -7,7 +7,7 @@
     "origin": "The name of the originator or creator",
     "origin_url": "The website for this Gem",
     "type": "Code",
-    "summary": "Allows developers to script game logic using C#",
+    "summary": "Allows developers to script game logic using C# in O3DE",
     "canonical_tags": [
         "Gem"
     ],
