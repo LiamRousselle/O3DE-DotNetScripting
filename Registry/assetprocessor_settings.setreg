@@ -1,0 +1,18 @@
+{
+    "Amazon": {
+        "AssetProcessor": {
+            "Settings": {
+                "ScanFolder DotNetScripting/Assets": {
+                    "watch": "@GEMROOT:DotNetScripting@/Assets",
+                    "recursive": 1,
+                    "order": 101
+                },
+                "ScanFolder DotNetScripting/Registry": {
+                    "watch": "@GEMROOT:DotNetScripting@/Registry",
+                    "recursive": 1,
+                    "order": 102
+                }
+            }
+        }
+    }
+}
