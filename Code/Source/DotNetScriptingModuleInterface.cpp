@@ -5,6 +5,7 @@
 #include <DotNetScripting/DotNetScriptingTypeIds.h>
 
 #include <Clients/DotNetScriptingSystemComponent.h>
+#include <Clients/CsScriptBehaviour.h>
 
 namespace DotNetScripting
 {
@@ -21,7 +22,8 @@ namespace DotNetScripting
         // This happens through the [MyComponent]::Reflect() function.
         m_descriptors.insert(m_descriptors.end(), {
             DotNetScriptingSystemComponent::CreateDescriptor(),
-            });
+            CsScriptBehaviour::CreateDescriptor(),
+        });
     }
 
     AZ::ComponentTypeList DotNetScriptingModuleInterface::GetRequiredSystemComponents() const
