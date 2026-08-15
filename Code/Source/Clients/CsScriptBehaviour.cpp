@@ -24,41 +24,30 @@ namespace DotNetScripting
 {
 	void CsScriptBehaviour::Reflect(AZ::ReflectContext* context)
 	{
-		if (auto* serilizeContext = azrtti_cast<AZ::SerializeContext*>(context))
+		if (auto* serializeContext = azrtti_cast<AZ::SerializeContext*>(context))
 		{
-			serilizeContext->Class<DotNetScripting::CsScriptBehaviour>()
-				->Version(1);
+			serializeContext->Class<CsScriptBehaviour>()
+				->Version(1)
+				->Field("My Counter", &CsScriptBehaviour::m_counter);
 
-			if (auto* editContext = serilizeContext->GetEditContext())
+			if (auto* editContext = serializeContext->GetEditContext())
 			{
-				editContext->Class<DotNetScripting::CsScriptBehaviour>(
-					"C# Script Behaviour",
-					"Executes assigned C# script at runtime"
-				)
-				->ClassElement(AZ::Edit::ClassElements::EditorData, "" )
+				editContext->Class<CsScriptBehaviour>("C# Script Behaviour", "...")
+				->ClassElement(AZ::Edit::ClassElements::EditorData, "")
 					->Attribute(AZ::Edit::Attributes::Category, "Scripting")
 					->Attribute(AZ::Edit::Attributes::AppearsInAddComponentMenu, AZ_CRC_CE("Game"))
-					->Attribute(AZ::Edit::Attributes::AutoExpand, true )
-					->Attribute(AZ::Edit::Attributes::NameLabelOverride, &CsScriptBehaviour::m_scriptName)
-				->DataElement(AZ::Edit::UIHandlers::Default, &CsScriptBehaviour::m_counter, "Counter", "Testing integers")
-				->DataElement(AZ::Edit::UIHandlers::Default, &CsScriptBehaviour::m_scriptName, "C# Script", "Name of the C# Script to run");
+					->Attribute(AZ::Edit::Attributes::AutoExpand, true)
+				->DataElement(AZ::Edit::UIHandlers::Default, &CsScriptBehaviour::m_counter, "Counter", "Testing integers");
 			}
 		}
 	}
 
-	CsScriptBehaviour::CsScriptBehaviour() :
-		m_counter(0),
-		m_scriptName("MyScript.cs")
-	{
-	}
-
 	void CsScriptBehaviour::Activate()
 	{
-		AZ_Printf("CsScriptBehaviour", "CsScriptBehaviour component is activated");
 	}
 
 	void CsScriptBehaviour::Deactivate()
 	{
-		AZ_Printf("CsScriptBehaviour", "CsScriptBehaviour component is deactivated");
 	}
+
 } // namespace DotNetScripting

@@ -27,18 +27,17 @@ namespace DotNetScripting
         public AZ::Component
     {
     public:
-        AZ_COMPONENT(DotNetScripting::CsScriptBehaviour, "{D242299F-A6CB-42CE-B2DA-3D69F877E80F}")
+        AZ_COMPONENT(DotNetScripting::CsScriptBehaviour, "{91EAC4C2-C12F-42DC-928E-E58289077C69}");
 
         static void Reflect(AZ::ReflectContext* context);
 
-        CsScriptBehaviour();
-
+        CsScriptBehaviour() = default;
+        ~CsScriptBehaviour() = default;
     protected:
         void Activate() override;
         void Deactivate() override;
 
     private:
-        int m_counter;
-        AZStd::string m_scriptName;
+        int m_counter = 0;
     };
 } // namespace DotNetScripting
