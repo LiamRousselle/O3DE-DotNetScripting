@@ -1,7 +1,7 @@
 
 #include <DotNetScripting/DotNetScriptingTypeIds.h>
 #include <DotNetScriptingModuleInterface.h>
-#include "DotNetScriptingEditorSystemComponent.h"
+#include <Editor/DotNetScriptingEditorSystemComponent.h>
 
 namespace DotNetScripting
 {
